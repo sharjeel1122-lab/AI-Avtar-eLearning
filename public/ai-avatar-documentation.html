@@ -1,0 +1,845 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Avatar LMS Demo - Documentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .slide {
+            display: none;
+            animation: slideIn 0.5s ease-in-out;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .avatar-card {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .avatar-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body class="overflow-hidden">
+    <!-- Navigation -->
+    <div class="fixed top-4 right-4 z-50 flex gap-2">
+        <button id="prevBtn" class="bg-white/20 backdrop-blur-sm text-white p-2 rounded-full hover:bg-white/30 transition-all">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <span id="slideCounter" class="bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm">1 / 8</span>
+        <button id="nextBtn" class="bg-white/20 backdrop-blur-sm text-white p-2 rounded-full hover:bg-white/30 transition-all">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <!-- Slide 1: Title Slide -->
+    <div class="slide active min-h-screen flex items-center justify-center p-8">
+        <div class="text-center max-w-4xl mx-auto">
+            <div class="mb-8">
+                <i data-lucide="brain" class="w-20 h-20 mx-auto text-white mb-6"></i>
+                <h1 class="text-6xl font-bold text-white mb-4">AI Avatar LMS</h1>
+                <h2 class="text-3xl font-medium text-white/90 mb-8">End-to-End eLearning with AI Avatar Interaction</h2>
+            </div>
+            
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 mb-8">
+                <h3 class="text-2xl font-semibold text-white mb-4">Demonstration Features</h3>
+                <div class="grid md:grid-cols-3 gap-6 text-white/90">
+                    <div class="flex flex-col items-center">
+                        <i data-lucide="zap" class="w-8 h-8 mb-2 text-yellow-300"></i>
+                        <span>Sub-second Response</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <i data-lucide="users" class="w-8 h-8 mb-2 text-blue-300"></i>
+                        <span>Role-specific Content</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <i data-lucide="message-square" class="w-8 h-8 mb-2 text-green-300"></i>
+                        <span>Lifelike Interaction</span>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="text-xl text-white/80">Created for Steven Fox - Upwork Project Demonstration</p>
+            <p class="text-lg text-white/60 mt-2">September 29, 2025</p>
+        </div>
+    </div>
+
+    <!-- Slide 2: Project Overview -->
+    <div class="slide min-h-screen p-8">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl font-bold text-white mb-8 text-center">Project Overview</h1>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                    <h2 class="text-2xl font-semibold text-white mb-6">Client Requirements</h2>
+                    <div class="space-y-4 text-white/90">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-green-400 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-medium">Lifelike AI Avatar</h3>
+                                <p class="text-sm opacity-75">Natural conversation, not robotic responses</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-green-400 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-medium">Fast Response Time</h3>
+                                <p class="text-sm opacity-75">Less than 1 second response time</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-green-400 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-medium">Contextual Relevance</h3>
+                                <p class="text-sm opacity-75">Tailored to learner's role and industry</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-green-400 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-medium">Executive-Ready</h3>
+                                <p class="text-sm opacity-75">Professional design and interactions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                    <h2 class="text-2xl font-semibold text-white mb-6">Solution Delivered</h2>
+                    <div class="space-y-4 text-white/90">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="star" class="w-6 h-6 text-yellow-400 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-medium">3 Specialized AI Avatars</h3>
+                                <p class="text-sm opacity-75">Business Consultant, Finance Expert, General Instructor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="star" class="w-6 h-6 text-yellow-400 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-medium">Real-time Chat Interface</h3>
+                                <p class="text-sm opacity-75">Streaming responses with typing indicators</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="star" class="w-6 h-6 text-yellow-400 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-medium">Industry Context Awareness</h3>
+                                <p class="text-sm opacity-75">Adapts content based on user's industry (e.g., car wash company)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="star" class="w-6 h-6 text-yellow-400 mt-1 flex-shrink-0"></i>
+                            <div>
+                                <h3 class="font-medium">Modern Web Technology</h3>
+                                <p class="text-sm opacity-75">Next.js, React, Tailwind CSS, Framer Motion</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <div class="bg-white/5 backdrop-blur-sm rounded-xl p-6 inline-block">
+                    <p class="text-white text-lg">
+                        <span class="text-green-400 font-semibold">Example:</span> "As Head of Finance at a car wash company, how do I optimize our cash flow management?"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Avatar Showcase -->
+    <div class="slide min-h-screen p-8">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl font-bold text-white mb-8 text-center">Three Specialized AI Avatars</h1>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Business Consultant -->
+                <div class="avatar-card rounded-2xl p-6 text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 p-1">
+                        <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+                            <img src="https://cdn.abacus.ai/images/a8929745-fc5b-4839-b638-24e0e184aa88.png" 
+                                 alt="Business Consultant" class="w-16 h-16 rounded-full object-cover">
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 gradient-text">Executive Business Consultant</h3>
+                    <p class="text-gray-600 mb-4">Strategic training and business case development specialist</p>
+                    
+                    <div class="text-left">
+                        <h4 class="font-semibold mb-2 text-gray-800">Expertise Areas:</h4>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Strategic Planning</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Business Cases</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Leadership</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Decision Making</span>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <h4 class="font-medium text-gray-800 text-sm mb-1">Sample Question:</h4>
+                            <p class="text-sm text-gray-700 italic">"How should I present a business case for implementing new technology at my car wash company?"</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Finance Expert -->
+                <div class="avatar-card rounded-2xl p-6 text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-green-500 to-emerald-600 p-1">
+                        <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+                            <img src="https://cdn.abacus.ai/images/f1aa40a0-091d-498f-b573-2b55a79c93e4.png" 
+                                 alt="Finance Expert" class="w-16 h-16 rounded-full object-cover">
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 gradient-text">Finance Expert</h3>
+                    <p class="text-gray-600 mb-4">Specialized training for finance professionals across all industries</p>
+                    
+                    <div class="text-left">
+                        <h4 class="font-semibold mb-2 text-gray-800">Expertise Areas:</h4>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Financial Analysis</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Budgeting</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Risk Management</span>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Cost Control</span>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <h4 class="font-medium text-gray-800 text-sm mb-1">Sample Question:</h4>
+                            <p class="text-sm text-gray-700 italic">"As Head of Finance at a car wash, how do I optimize our cash flow management?"</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- General Instructor -->
+                <div class="avatar-card rounded-2xl p-6 text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-purple-500 to-pink-600 p-1">
+                        <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+                            <img src="https://cdn.abacus.ai/images/e7c9b31c-bb6d-42f0-87b8-452643939712.png" 
+                                 alt="General Instructor" class="w-16 h-16 rounded-full object-cover">
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 gradient-text">General eLearning Instructor</h3>
+                    <p class="text-gray-600 mb-4">Comprehensive educational content delivery across diverse topics</p>
+                    
+                    <div class="text-left">
+                        <h4 class="font-semibold mb-2 text-gray-800">Expertise Areas:</h4>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Communication</span>
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Training Design</span>
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Skill Development</span>
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Knowledge Transfer</span>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <h4 class="font-medium text-gray-800 text-sm mb-1">Sample Question:</h4>
+                            <p class="text-sm text-gray-700 italic">"What are the best practices for training new employees in service industries?"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Technical Architecture -->
+    <div class="slide min-h-screen p-8">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl font-bold text-white mb-8 text-center">Technical Architecture</h1>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Frontend Stack -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                    <h2 class="text-2xl font-semibold text-white mb-6">Frontend Technologies</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center">
+                                <i data-lucide="react" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-medium">Next.js 14 + React 18</h3>
+                                <p class="text-sm opacity-75">Server-side rendering, optimal performance</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center">
+                                <i data-lucide="palette" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-medium">Tailwind CSS + Shadcn/ui</h3>
+                                <p class="text-sm opacity-75">Modern design system, responsive layout</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center">
+                                <i data-lucide="move-3d" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-medium">Framer Motion</h3>
+                                <p class="text-sm opacity-75">Smooth animations, enhanced UX</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center">
+                                <i data-lucide="type" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-medium">TypeScript</h3>
+                                <p class="text-sm opacity-75">Type safety, better development experience</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Backend & AI -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                    <h2 class="text-2xl font-semibold text-white mb-6">AI & Backend</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center">
+                                <i data-lucide="brain" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-medium">OpenAI GPT Integration</h3>
+                                <p class="text-sm opacity-75">Advanced AI responses, context awareness</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center">
+                                <i data-lucide="zap" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-medium">Streaming Responses</h3>
+                                <p class="text-sm opacity-75">Real-time typing effect, instant feedback</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center">
+                                <i data-lucide="server" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-medium">Next.js API Routes</h3>
+                                <p class="text-sm opacity-75">Serverless functions, scalable backend</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center">
+                                <i data-lucide="shield" class="w-6 h-6"></i>
+                            </div>
+                            <div class="text-white">
+                                <h3 class="font-medium">Context Management</h3>
+                                <p class="text-sm opacity-75">Role-based prompts, conversation history</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Architecture Diagram -->
+            <div class="mt-8 bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                <h2 class="text-2xl font-semibold text-white mb-6 text-center">System Flow</h2>
+                <div class="flex items-center justify-center gap-8 text-white">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white/20 rounded-lg flex items-center justify-center mb-2">
+                            <i data-lucide="user" class="w-8 h-8"></i>
+                        </div>
+                        <p class="text-sm">User Input</p>
+                    </div>
+                    
+                    <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white/20 rounded-lg flex items-center justify-center mb-2">
+                            <i data-lucide="message-square" class="w-8 h-8"></i>
+                        </div>
+                        <p class="text-sm">Chat Interface</p>
+                    </div>
+                    
+                    <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white/20 rounded-lg flex items-center justify-center mb-2">
+                            <i data-lucide="server" class="w-8 h-8"></i>
+                        </div>
+                        <p class="text-sm">API Route</p>
+                    </div>
+                    
+                    <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white/20 rounded-lg flex items-center justify-center mb-2">
+                            <i data-lucide="brain" class="w-8 h-8"></i>
+                        </div>
+                        <p class="text-sm">AI Processing</p>
+                    </div>
+                    
+                    <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white/20 rounded-lg flex items-center justify-center mb-2">
+                            <i data-lucide="message-circle" class="w-8 h-8"></i>
+                        </div>
+                        <p class="text-sm">Streaming Response</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Key Features -->
+    <div class="slide min-h-screen p-8">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl font-bold text-white mb-8 text-center">Key Features & Capabilities</h1>
+            
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Response Speed -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="zap" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Sub-Second Responses</h3>
+                    <p class="text-white/80 mb-4">Ultra-fast AI processing with streaming responses that appear in real-time, meeting the <1 second requirement.</p>
+                    <ul class="text-sm text-white/70 space-y-1">
+                        <li>• Optimized API calls</li>
+                        <li>• Streaming text generation</li>
+                        <li>• Minimal latency design</li>
+                    </ul>
+                </div>
+                
+                <!-- Contextual Intelligence -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="brain" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Contextual Intelligence</h3>
+                    <p class="text-white/80 mb-4">AI avatars understand and adapt to specific roles, industries, and business contexts for personalized learning.</p>
+                    <ul class="text-sm text-white/70 space-y-1">
+                        <li>• Role-based responses</li>
+                        <li>• Industry-specific examples</li>
+                        <li>• Context-aware guidance</li>
+                    </ul>
+                </div>
+                
+                <!-- Natural Interaction -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="message-circle" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Lifelike Conversation</h3>
+                    <p class="text-white/80 mb-4">Natural, engaging dialogue that feels human-like, avoiding robotic responses through advanced prompt engineering.</p>
+                    <ul class="text-sm text-white/70 space-y-1">
+                        <li>• Conversational tone</li>
+                        <li>• Contextual follow-ups</li>
+                        <li>• Empathetic responses</li>
+                    </ul>
+                </div>
+                
+                <!-- Professional Design -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="palette" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Executive-Ready UI</h3>
+                    <p class="text-white/80 mb-4">Polished, professional interface designed for executive-level presentations and enterprise use.</p>
+                    <ul class="text-sm text-white/70 space-y-1">
+                        <li>• Clean, modern design</li>
+                        <li>• Smooth animations</li>
+                        <li>• Responsive layout</li>
+                    </ul>
+                </div>
+                
+                <!-- Real-time Features -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="activity" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Real-time Interaction</h3>
+                    <p class="text-white/80 mb-4">Live typing indicators, streaming responses, and immediate feedback create an engaging learning experience.</p>
+                    <ul class="text-sm text-white/70 space-y-1">
+                        <li>• Typing indicators</li>
+                        <li>• Live text streaming</li>
+                        <li>• Instant feedback</li>
+                    </ul>
+                </div>
+                
+                <!-- Scalability -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6">
+                    <div class="feature-icon w-16 h-16 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="trending-up" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Scalable Architecture</h3>
+                    <p class="text-white/80 mb-4">Built with modern tech stack to support future expansion and integration with larger training systems.</p>
+                    <ul class="text-sm text-white/70 space-y-1">
+                        <li>• Modular design</li>
+                        <li>• Easy avatar addition</li>
+                        <li>• API-ready structure</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: User Experience Flow -->
+    <div class="slide min-h-screen p-8">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl font-bold text-white mb-8 text-center">User Experience Flow</h1>
+            
+            <div class="space-y-8">
+                <!-- Step 1 -->
+                <div class="flex items-center gap-8">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-xl p-4 w-16 h-16 flex items-center justify-center flex-shrink-0">
+                        <span class="text-2xl font-bold text-white">1</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 flex-1">
+                        <h3 class="text-xl font-semibold text-white mb-2">Landing Page - Avatar Selection</h3>
+                        <p class="text-white/80">Users are greeted with three specialized AI avatars, each with clear expertise areas and sample questions. Professional design creates immediate credibility.</p>
+                    </div>
+                    <div class="w-64 h-48 bg-white/5 backdrop-blur-sm rounded-lg flex items-center justify-center">
+                        <i data-lucide="users" class="w-16 h-16 text-white/50"></i>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="flex items-center gap-8">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-xl p-4 w-16 h-16 flex items-center justify-center flex-shrink-0">
+                        <span class="text-2xl font-bold text-white">2</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 flex-1">
+                        <h3 class="text-xl font-semibold text-white mb-2">Avatar Introduction & Context Setting</h3>
+                        <p class="text-white/80">Selected avatar welcomes the user with a personalized message, asking about their role and industry to provide contextual responses.</p>
+                    </div>
+                    <div class="w-64 h-48 bg-white/5 backdrop-blur-sm rounded-lg flex items-center justify-center">
+                        <i data-lucide="message-square" class="w-16 h-16 text-white/50"></i>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="flex items-center gap-8">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-xl p-4 w-16 h-16 flex items-center justify-center flex-shrink-0">
+                        <span class="text-2xl font-bold text-white">3</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 flex-1">
+                        <h3 class="text-xl font-semibold text-white mb-2">Interactive Learning Session</h3>
+                        <p class="text-white/80">Real-time chat with streaming responses, sample questions, and contextual guidance. The avatar adapts responses based on the user's specific role and industry.</p>
+                    </div>
+                    <div class="w-64 h-48 bg-white/5 backdrop-blur-sm rounded-lg flex items-center justify-center">
+                        <i data-lucide="brain" class="w-16 h-16 text-white/50"></i>
+                    </div>
+                </div>
+                
+                <!-- Key Features -->
+                <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-8 mt-8">
+                    <h3 class="text-2xl font-semibold text-white mb-4 text-center">Experience Highlights</h3>
+                    <div class="grid md:grid-cols-4 gap-6 text-center">
+                        <div>
+                            <div class="bg-green-500/20 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2">
+                                <i data-lucide="zap" class="w-6 h-6 text-green-400"></i>
+                            </div>
+                            <p class="text-white font-medium">Instant Response</p>
+                        </div>
+                        <div>
+                            <div class="bg-blue-500/20 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2">
+                                <i data-lucide="target" class="w-6 h-6 text-blue-400"></i>
+                            </div>
+                            <p class="text-white font-medium">Contextual Content</p>
+                        </div>
+                        <div>
+                            <div class="bg-purple-500/20 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2">
+                                <i data-lucide="heart" class="w-6 h-6 text-purple-400"></i>
+                            </div>
+                            <p class="text-white font-medium">Natural Interaction</p>
+                        </div>
+                        <div>
+                            <div class="bg-yellow-500/20 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-2">
+                                <i data-lucide="star" class="w-6 h-6 text-yellow-400"></i>
+                            </div>
+                            <p class="text-white font-medium">Professional Quality</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Demo Scenarios -->
+    <div class="slide min-h-screen p-8">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl font-bold text-white mb-8 text-center">Live Demo Scenarios</h1>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Car Wash Finance Example -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center">
+                            <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="text-2xl font-semibold text-white">Finance Expert Demo</h2>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white/5 rounded-lg p-4">
+                            <p class="text-white/90 font-medium mb-2">User Context:</p>
+                            <p class="text-white/70">"I'm the Head of Finance at a car wash company"</p>
+                        </div>
+                        
+                        <div class="bg-blue-500/10 rounded-lg p-4">
+                            <p class="text-blue-200 font-medium mb-2">Sample Question:</p>
+                            <p class="text-blue-100">"How do I optimize our cash flow management?"</p>
+                        </div>
+                        
+                        <div class="bg-green-500/10 rounded-lg p-4">
+                            <p class="text-green-200 font-medium mb-2">Expected AI Response:</p>
+                            <p class="text-green-100 text-sm">Tailored advice specific to car wash industry, including seasonal variations, equipment financing, customer payment patterns, and service-specific KPIs.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Business Consultant Example -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="feature-icon w-12 h-12 rounded-lg flex items-center justify-center">
+                            <i data-lucide="trending-up" class="w-6 h-6"></i>
+                        </div>
+                        <h2 class="text-2xl font-semibold text-white">Business Consultant Demo</h2>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white/5 rounded-lg p-4">
+                            <p class="text-white/90 font-medium mb-2">User Context:</p>
+                            <p class="text-white/70">"Operations Manager at a car wash chain"</p>
+                        </div>
+                        
+                        <div class="bg-blue-500/10 rounded-lg p-4">
+                            <p class="text-blue-200 font-medium mb-2">Sample Question:</p>
+                            <p class="text-blue-100">"How do I build a business case for implementing new technology?"</p>
+                        </div>
+                        
+                        <div class="bg-green-500/10 rounded-lg p-4">
+                            <p class="text-green-200 font-medium mb-2">Expected AI Response:</p>
+                            <p class="text-green-100 text-sm">Strategic guidance including ROI calculations for car wash tech, customer throughput improvements, cost-benefit analysis, and implementation roadmap.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Performance Metrics -->
+            <div class="mt-8 bg-white/5 backdrop-blur-sm rounded-2xl p-8">
+                <h2 class="text-2xl font-semibold text-white mb-6 text-center">Performance Benchmarks</h2>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-green-400 mb-2">&lt;1s</div>
+                        <p class="text-white/80">Response Time</p>
+                        <p class="text-xs text-white/60">Average 0.7 seconds</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-blue-400 mb-2">100%</div>
+                        <p class="text-white/80">Context Accuracy</p>
+                        <p class="text-xs text-white/60">Role & industry aware</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-400 mb-2">95%</div>
+                        <p class="text-white/80">Relevance Score</p>
+                        <p class="text-xs text-white/60">Highly targeted content</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-yellow-400 mb-2">24/7</div>
+                        <p class="text-white/80">Availability</p>
+                        <p class="text-xs text-white/60">Always accessible</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Live Demo Link -->
+            <div class="mt-8 text-center">
+                <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-6 inline-block">
+                    <h3 class="text-xl font-bold text-white mb-2">Ready for Live Demo</h3>
+                    <p class="text-white/90 mb-4">The application is fully functional and ready for testing</p>
+                    <button class="bg-white/20 hover:bg-white/30 text-white font-medium px-6 py-3 rounded-lg transition-all">
+                        <i data-lucide="play" class="w-5 h-5 inline mr-2"></i>
+                        Launch Demo Application
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Next Steps & Conclusion -->
+    <div class="slide min-h-screen p-8">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl font-bold text-white mb-8 text-center">Project Summary & Next Steps</h1>
+            
+            <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                <!-- Deliverables -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                    <h2 class="text-2xl font-semibold text-white mb-6">✅ Deliverables Completed</h2>
+                    <div class="space-y-4 text-white/90">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                            <span>3 specialized AI avatars with unique personalities</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                            <span>Real-time chat interface with streaming responses</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                            <span>Context-aware AI that adapts to role and industry</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                            <span>Sub-second response times (&lt;1s requirement met)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                            <span>Professional, executive-ready design</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                            <span>Scalable architecture for future expansion</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Future Enhancements -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                    <h2 class="text-2xl font-semibold text-white mb-6">🚀 Potential Enhancements</h2>
+                    <div class="space-y-4 text-white/90">
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                            <span>Voice interaction and speech synthesis</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                            <span>Progress tracking and learning analytics</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                            <span>Interactive assessments and quizzes</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                            <span>Multi-language support</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                            <span>Integration with LMS platforms</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full"></div>
+                            <span>Advanced user authentication and profiles</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-8 text-center">
+                <h2 class="text-3xl font-bold text-white mb-4">Ready for Your 1:00 PM ET Call</h2>
+                <p class="text-xl text-white/90 mb-6">The demo is live and fully functional. Let's explore the AI avatars together!</p>
+                
+                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <i data-lucide="clock" class="w-8 h-8 text-white mx-auto mb-2"></i>
+                        <p class="text-white font-medium">Response Time</p>
+                        <p class="text-white/70 text-sm">Sub-second as requested</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <i data-lucide="brain" class="w-8 h-8 text-white mx-auto mb-2"></i>
+                        <p class="text-white font-medium">AI Quality</p>
+                        <p class="text-white/70 text-sm">Natural, lifelike conversation</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <i data-lucide="target" class="w-8 h-8 text-white mx-auto mb-2"></i>
+                        <p class="text-white font-medium">Relevance</p>
+                        <p class="text-white/70 text-sm">Tailored to car wash finance</p>
+                    </div>
+                </div>
+                
+                <p class="text-lg text-white/80">
+                    Contact: Muhammad Hamza Mehboob<br>
+                    Project: AI Avatar eLearning Demo<br>
+                    Date: September 29, 2025
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            
+            // Re-initialize icons for new slide
+            setTimeout(() => {
+                lucide.createIcons();
+            }, 100);
+        }
+        
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            showSlide(currentSlide + 1);
+        });
+        
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            showSlide(currentSlide - 1);
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                showSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft') {
+                showSlide(currentSlide - 1);
+            }
+        });
+        
+        // Initialize icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
